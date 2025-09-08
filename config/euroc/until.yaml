@@ -1,0 +1,77 @@
+%YAML:1.0
+
+#common parameters
+imu_topic: "/imu0"
+image_topic: "/cam0/image_raw"
+output_path: "/home/cx/output/"  # 修改为当前用户（cx）有权限的路径，避免创建失败
+
+#camera calibration 
+model_type: PINHOLE
+camera_name: camera
+image_width: 480
+image_height: 640
+distortion_parameters:
+   k1: -0.034407697044362695
+   k2: 0.15301257047726613
+   p1: 0.002261500096464547
+   p2: 0.009880744517410747
+projection_parameters:
+   fx: 453.0326929569229
+   fy: 450.92061242804095
+   cx: 255.31461544276405
+   cy: 326.02460072752115
+
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 0   # 信任校准得到的外参
+#Rotation from camera frame to imu frame, imu^R_cam（取自文档3的T_ic旋转部分）
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [0.9998135710465205, 0.00484722528938996, 0.018690306530343224, 0.004764982574843882, -0.9999787801738723, 0.004442312802533096,0.018711442816248196, -0.004352425641870715, -0.9998154521204231]
+#Translation from camera frame to imu frame, imu^T_cam（取自文档3的T_ic平移部分）
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [-0.039881822841825745, 0.0011846818663139094, -0.005514360838151093]
+
+#feature tracker parameters
+max_cnt: 150            
+min_dist: 30            
+freq: 10              
+F_threshold: 1.0        
+show_track: 1           
+equalize: 1             
+fisheye: 0  # 非鱼眼相机，关闭掩码避免尺寸不匹配错误
+
+#optimization parameters
+max_solver_time: 0.04  
+max_num_iterations: 8   
+keyframe_parallax: 10.0 
+
+#imu parameters（使用文档2和3的校准值）
+acc_n: 0.02923818023690222         # 加速度计噪声密度
+gyr_n: 0.0005400560218651358           # 陀螺仪噪声密度
+acc_w: 0.0024541203872601603         # 加速度计零偏随机游走
+gyr_w: 1.874304059109523e-05        # 陀螺仪零偏随机游走
+g_norm: 9.80606511                     # 重力大小（文档3的重力向量模长）
+
+#loop closure parameters
+loop_closure: 1                    
+load_previous_pose_graph: 0        
+fast_relocalization: 0             
+pose_graph_save_path: "/home/cx/output/pose_graph/"  # 同步修改为当前用户路径
+
+#unsynchronization parameters
+estimate_td: 0                     
+td: 0.0035573043907674313           # 文档3的相机到IMU时间偏移
+
+#rolling shutter parameters
+rolling_shutter: 0                  
+rolling_shutter_tr: 0               
+
+#visualization parameters
+save_image: 1                   
+visualize_imu_forward: 0        
+visualize_camera_size: 0.4      

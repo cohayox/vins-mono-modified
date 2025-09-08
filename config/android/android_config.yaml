@@ -1,0 +1,65 @@
+%YAML:1.0
+
+#common parameters
+imu_topic: "/imu0"
+image_topic: "/cam0/image_raw"
+output_path: "/home/cx/output/"
+
+#camera calibration 
+model_type: PINHOLE
+camera_name: camera
+image_width: 480
+image_height: 640
+distortion_parameters:
+  k1: -0.03185449368309115
+  k2: 0.1515566897768331
+  p1: 0.002724683799693581
+  p2: 0.010724645493222763
+projection_parameters:
+  fx: 452.71104327690705
+  fy: 450.8468526254217
+  cx: 255.94941668899813
+  cy: 325.75810718819787
+
+# Extrinsic parameter between IMU and Camera.
+estimate_extrinsic: 2
+extrinsicRotation: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [0.99979012, 0.00460942, 0.01996171, 0.0046823, -0.99998254, -0.003606, 0.01994474, 0.00369871, -0.99979424]
+extrinsicTranslation: !!opencv-matrix
+  rows: 3
+  cols: 1
+  dt: d
+  data: [0.04051657, -0.00016753, -0.00313614]
+
+#feature tracker parameters
+max_cnt: 200
+min_dist: 20
+freq: 20
+F_threshold: 1.0
+show_track: 1
+equalize: 1
+fisheye: 0
+
+#optimization parameters
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 5.0
+
+#imu parameters
+acc_n: 0.0213296968038
+gyr_n: 0.004
+acc_w: 0.0000029922331464
+gyr_w: 5.96057624373e-07
+g_norm: 9.81007
+
+#loop closure parameters
+loop_closure: 1
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/home/cx/output/pose_graph/"
+
+#unsynchronization parameters
+estimate_td: 1
